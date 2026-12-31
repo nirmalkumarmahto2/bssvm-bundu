@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhaskar Saraswati Shishu Vidya Mandir Pradhan Nagar Bundu</title>
+    <link rel="icon" href="logo.webp">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #2b1810;
+            line-height: 1.5;
+        }
+
+        .hbar {
+            min-height: 2.5em;
+            width: 100%;
+            align-items: center;
+            background-color: rgb(85, 42, 15);
+            color: rgb(255, 243, 130);
+            display: flex;
+            justify-content: space-between;
+            padding: 0.4em 1em;
+            font-size: 0.9em;
+        }
+
+        .lbar,
+        .rbar {
+            display: flex;
+            align-items: center;
+            gap: 0.8em;
+            flex-wrap: wrap;
+        }
+
+        .hbtn {
+            background-color: rgb(165, 81, 28);
+            padding: 0.4em 0.9em;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .hbtn:hover {
+            background-color: rgb(190, 95, 35);
+        }
+
+        .hbtn a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+        }
+
+        .navbar {
+            min-height: 5em;
+            width: 100%;
+            background-color: rgb(230, 220, 213);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5em 1.5em;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+            gap: 1em;
+        }
+
+        .lnav {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        #logo {
+            width: 3.8em;
+            height: 3.8em;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .mnav {
+            width: 35%;
+            color: rgb(85, 42, 15);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .scroll-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+        }
+
+        .sname {
+            display: inline-block;
+            font-size: 1.5em;
+            font-weight: bold;
+            padding-left: 100%;
+            animation: scroll-left 14s linear infinite;
+        }
+
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .sadd {
+            font-size: 0.95em;
+            margin-top: 0.1em;
+        }
+
+        .rnav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+            gap: 1em;
+            justify-content: flex-end;
+        }
+
+        .rnav ul li a {
+            color: rgb(85, 42, 15);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: color 0.2s;
+        }
+
+        .rnav ul li a:hover {
+            color: rgb(165, 81, 28);
+        }
+
+        .hero {
+            width: 100%;
+            background-color: rgb(230, 220, 213);
+            border-top: 1px solid rgb(255, 249, 185);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .lhero {
+            width: 45%;
+            text-align: center;
+            padding: 2.5em 2em;
+        }
+
+        .lhero p {
+            font-size: 1.4em;
+            color: rgb(85, 42, 15);
+            margin: 0.5em 0;
+        }
+
+        .lhero h1 {
+            font-size: 2.4em;
+            color: rgb(85, 42, 15);
+            line-height: 1.25;
+        }
+
+        .rhero {
+            width: 55%;
+            display: flex;
+        }
+
+        #school {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .admi {
+            width: 100%;
+            padding: 4em 1.5em;
+            text-align: center;
+            background-color: #fffdf8;
+        }
+
+        .admi h2 {
+            font-size: 2.4em;
+            margin-bottom: 0.5em;
+        }
+
+        .admi h2 a {
+            text-decoration: none;
+            color: rgb(165, 81, 28);
+        }
+
+        .admi h2 a:hover {
+            color: rgb(85, 42, 15);
+            text-decoration: underline;
+        }
+
+        .admi p {
+            font-size: 1.1em;
+            color: #4a3525;
+            margin-bottom: 1.5em;
+        }
+
+        .fbtn {
+            background-color: rgb(165, 81, 28);
+            padding: 0.8em 1.8em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .fbtn:hover {
+            background-color: rgb(85, 42, 15);
+        }
+
+        .fbtn a {
+            text-decoration: none;
+            color: white;
+            font-size: 1em;
+            font-weight: 600;
+        }
+
+        .foot {
+            width: 100%;
+            background-color: rgb(85, 42, 15);
+            color: rgb(255, 243, 130);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 2em 1.5em;
+            gap: 1.5em;
+        }
+
+        .foot > div {
+            flex: 1 1 220px;
+            text-align: left;
+        }
+
+        .foot h3 {
+            color: white;
+            margin-bottom: 0.6em;
+            font-size: 1.1em;
+        }
+
+        .foot ul {
+            list-style: none;
+        }
+
+        .foot ul li {
+            margin-bottom: 0.35em;
+        }
+
+        .foot a {
+            color: rgb(255, 243, 130);
+            text-decoration: none;
+        }
+
+        .foot a:hover {
+            text-decoration: underline;
+        }
+
+        .foot iframe {
+            width: 100%;
+            height: 160px;
+            border: 0;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 768px) {
+            .hbar {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5em;
+            }
+
+            .lbar,
+            .rbar {
+                justify-content: center;
+            }
+
+            .navbar {
+                flex-direction: column;
+                position: static;
+                text-align: center;
+            }
+
+            .mnav {
+                width: 100%;
+            }
+
+            .rnav ul {
+                justify-content: center;
+            }
+
+            .lhero,
+            .rhero {
+                width: 100%;
+            }
+
+            .lhero h1 {
+                font-size: 1.9em;
+            }
+
+            .foot > div {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="hbar">
+            <div class="lbar">
+                <span>॥ सा विद्या या विमुक्तये ॥</span>
+                <span>|</span>
+                <span>JAC Affiliation No: JAC/5506/08</span>
+            </div>
+            <div class="rbar">
+                <span>Daily Hawan &amp; Prarthana: 09:30 AM</span>
+                <button class="hbtn"><a href="#admission">Student Portal</a></button>
+                <button class="hbtn"><a href="#foot">Pay Online Fee</a></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="navbar">
+        <div class="lnav">
+            <img id="logo" src="logo.webp" alt="Bhaskar Saraswati Shishu Vidya Mandir Pradhan Nagar Bundu Logo">
+        </div>
+        <div class="mnav">
+            <div class="scroll-wrapper">
+                <div class="sname">Bhaskar Saraswati Shishu Vidya Mandir Pradhan Nagar</div>
+            </div>
+            <p class="sadd">Bundu, Ranchi, Jharkhand</p>
+        </div>
+        <nav class="rnav">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#foot">About Us</a></li>
+                <li><a href="#admission">Academics</a></li>
+                <li><a href="#admission">Facilities</a></li>
+                <li><a href="#admission">Student Corner</a></li>
+                <li><a href="#admission">News and Events</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#foot">Contact Us</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <main>
+        <section class="hero">
+            <div class="lhero">
+                <p>Welcome to</p>
+                <h1>Bhaskar Saraswati Shishu<br>Vidya Mandir Pradhan Nagar</h1>
+                <p>Bundu, Ranchi, Jharkhand</p>
+            </div>
+            <div class="rhero">
+                <img src="school.jpg" alt="Bhaskar Saraswati Shishu Vidya Mandir school building" id="school">
+            </div>
+        </section>
+
+        <section class="admi" id="admission">
+            <h2><a href="#foot">Admission Open for 2027-28</a></h2>
+            <p>Registration open for Classes I to X. Contact the school office for enquiry and admission forms.</p>
+            <button class="fbtn"><a href="#foot">Enquiry for Admission</a></button>
+        </section>
+    </main>
+
+    <footer class="foot" id="foot">
+        <div class="first">
+            <h3>Bhaskar Saraswati Shishu Vidya Mandir Pradhan Nagar</h3>
+            <p>Managed by Sanskriti Vihar Educational &amp; Charitable Trust. Recognized under State Government &amp; Registered NGO Network.</p>
+        </div>
+        <div class="second">
+            <h3>Quick Navigation</h3>
+            <ul>
+                <li>Academic Calendar</li>
+                <li>Daily Prayer Shlokas (Audio)</li>
+                <li>Uniform &amp; Hostel Rules</li>
+                <li>Transfer Certificates (TC)</li>
+            </ul>
+        </div>
+        <div class="third">
+            <h3>Office</h3>
+            <address style="font-style: normal;">
+                <p>Adelhatu, Bundu, Ranchi, Jharkhand, Pin: 835204</p>
+                <p>Helpline: +91 9122702440, +91 7870202124</p>
+                <p>Email: <a href="mailto:nirmalkumarmahto2@gmail.com">nirmalkumarmahto2@gmail.com</a></p>
+            </address>
+        </div>
+        <div class="fourth">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1670.1804662193003!2d85.55932763343762!3d23.18294590705686!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f506fddf1ab2ab%3A0x24dfbc34d26eb83f!2sBhaskar%20Saraswati%20Vidya%20Mandir%20pradhan%20Nagar%20Bundu!5e1!3m2!1sen!2sin!4v1789441045316!5m2!1sen!2sin"
+                allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="School Location Map"></iframe>
+        </div>
+    </footer>
+</body>
+
+</html>
